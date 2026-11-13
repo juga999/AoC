@@ -43,6 +43,10 @@ public class CharMatrix2D extends Matrix2D<Character> {
         }
     }
 
+    public Character getNeighbor(Location loc, Direction dir) {
+        return charAt(getNeighborLocation(loc, dir));
+    }
+
     public Location getNeighborLocation(Location loc, Direction dir) {
         return new Location(loc.r() + dir.getDy(), loc.c() + dir.getDx());
     }

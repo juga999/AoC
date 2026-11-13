@@ -37,7 +37,9 @@ public abstract class Matrix2D<T> {
             Matrix2D.Direction.LEFT, Matrix2D.Direction.RIGHT,
             Matrix2D.Direction.UP, Matrix2D.Direction.DOWN);
 
+    @Getter
     protected final int width;
+    @Getter
     protected final int height;
 
     protected final T[][] data;
@@ -45,7 +47,7 @@ public abstract class Matrix2D<T> {
     public Matrix2D(Class<T> klass, int width, int height) {
         this.width = width;
         this.height = height;
-        data = (T[][]) Array.newInstance(klass, width, height);
+        data = (T[][]) Array.newInstance(klass, height, width);
     }
 
     @Override

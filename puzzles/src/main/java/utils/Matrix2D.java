@@ -3,7 +3,10 @@ package utils;
 import lombok.Getter;
 
 import java.lang.reflect.Array;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
+import java.util.Objects;
 import java.util.function.BiConsumer;
 import java.util.function.BiFunction;
 import java.util.function.Consumer;
@@ -67,6 +70,15 @@ public class Matrix2D<T> {
                 && coord.y() >= 0 && coord.y() < height);
     }
 
+    public boolean areValid(Coord... coords) {
+        for (Coord c : coords) {
+            if (!isValid(c)) {
+                return false;
+            }
+        }
+        return true;
+    }
+
     public T get(Coord coord) {
         return get(coord.x(), coord.y());
     }
@@ -115,6 +127,18 @@ public class Matrix2D<T> {
                 consumer.accept(new ValueWithCoord<T>(data[y * width + x], new Coord(x, y)));
             }
         }
+    }
+
+    public List<Coord> locate(T value) {
+        List<Coord> coords = new ArrayList<>();
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                if (Objects.equals(data[y * width + x], value)) {
+                    coords.add(new Coord(x, y));
+                }
+            }
+        }
+        return coords;
     }
 
     @SuppressWarnings("unchecked")
